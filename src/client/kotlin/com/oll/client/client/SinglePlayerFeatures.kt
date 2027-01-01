@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.animal.Animal
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.component.SwingAnimation
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import java.util.IdentityHashMap
@@ -72,14 +73,14 @@ object SinglePlayerFeatures {
         }
 
         while (togglePassiveEsp.consumeClick()) {
-            if (client.screen == null) {
+            if (client.gui.screen() == null) {
                 passiveEspEnabled = !passiveEspEnabled
                 if (!passiveEspEnabled) restoreGlow()
             }
         }
 
         while (toggleScaffold.consumeClick()) {
-            if (client.screen == null) {
+            if (client.gui.screen() == null) {
                 scaffoldEnabled = !scaffoldEnabled
             }
         }
@@ -91,7 +92,7 @@ object SinglePlayerFeatures {
         }
 
         if (scaffoldCooldown > 0) scaffoldCooldown--
-        if (scaffoldEnabled && client.screen == null && scaffoldCooldown == 0) {
+        if (scaffoldEnabled && client.gui.screen() == null && scaffoldCooldown == 0) {
             placeScaffoldBlock(client)
         }
     }
@@ -156,7 +157,7 @@ object SinglePlayerFeatures {
         inventory.setSelectedSlot(blockSlot)
         try {
             gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit)
-            player.swing(InteractionHand.MAIN_HAND)
+            player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false)
         } finally {
             inventory.setSelectedSlot(originalSlot)
         }
