@@ -1,0 +1,45 @@
+{
+	"schemaVersion": 1,
+	"id": "oll-client",
+	"version": "${version}",
+	"name": "OLL CLIENT",
+	"description": "A client-side Fabric mod with local-world-only quality-of-life features.",
+	"authors": [
+		"OLL Client contributors"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/oll-client/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "com.oll.client.OLLCLIENT",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "com.oll.client.client.OLLCLIENTClient",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		"oll-client.mixins.json",
+		{
+			"config": "oll-client.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
